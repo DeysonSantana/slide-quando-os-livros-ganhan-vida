@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quando os Livros Ganham Vida: O Musical — v3 Integrado</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="layout-coeso media-art">
+  <main id="stage" aria-label="Palco de Projeção v3">
+    <div id="ambient-bg" class="ambient-bg" aria-hidden="true"></div>
+
+    <!-- Canvas Mestre Unificado 16:9 -->
+    <div id="slide-viewport" class="slide-viewport anim-book">
+      <section id="master-slide" class="master-slide" aria-label="Slide Unificado">
+        <!-- Faixa Superior Unificada (54px) -->
+        <header class="slide-top-strip">
+          <div class="strip-left">
+            <span class="strip-badge" id="strip-badge">CAPA OFICIAL</span>
+            <span class="strip-chapter" id="strip-chapter">Abertura</span>
+            <span class="strip-counter" id="strip-counter">CENA 01 / 18</span>
+          </div>
+
+          <div class="strip-right">
+            <!-- Seletor Integrado Arte | Vídeo -->
+            <div id="media-switcher" class="media-switcher hidden" role="group" aria-label="Alternar entre Arte e Vídeo no slide">
+              <button id="switch-art-btn" class="ms-btn active" type="button">🖼️ Arte</button>
+              <button id="switch-video-btn" class="ms-btn" type="button">🎬 Vídeo</button>
+            </div>
+
+            <div class="strip-font-group">
+              <button id="font-dec-btn" class="strip-btn" type="button" title="Diminuir fonte (-)">A-</button>
+              <button id="font-inc-btn" class="strip-btn" type="button" title="Aumentar fonte (+)">A+</button>
+            </div>
+
+            <button id="strip-layout-btn" class="strip-btn" type="button" title="Alternar entre Coeso e Cinema (L)">
+              🎞️ <span id="strip-layout-label">Coeso</span>
+            </button>
+            <button id="strip-didactic-btn" class="strip-btn" type="button" title="Abrir Painel Didático Interativo (D)">
+              ✨ Didático
+            </button>
+          </div>
+        </header>
+
+        <!-- Corpo Unificado (Alinhado Topo-Base) -->
+        <div class="slide-unified-body">
+          <!-- ZONA ESQUERDA: Mídia (Arte ou Vídeo Integrado) + Epígrafe & Controles -->
+          <div class="media-zone">
+            <div id="media-stage" class="media-stage">
+              <!-- Camada da Arte -->
+              <img id="slide-image" class="slide-image" src="" alt="Arte da cena" />
+
+              <!-- Botão discreto de Play sobre a arte quando o slide possui vídeo -->
+              <button id="art-play-pill" class="art-play-pill hidden" type="button" title="Reproduzir vídeo integrado neste quadro (V)">
+                <span class="play-circle">▶</span>
+                <span id="art-play-label">Reproduzir vídeo aqui (V)</span>
+              </button>
+
+              <!-- Camada de Vídeo Inline (montada dinamicamente quando media=video) -->
+              <div id="inline-video-slot" class="inline-video-slot hidden"></div>
+
+              <!-- Botão para sair do vídeo expandido (E / Esc) -->
+              <button id="unexpand-video-btn" class="unexpand-video-btn hidden" type="button">
+                ↙ Voltar ao Slide (E / Esc)
+              </button>
+            </div>
+
+            <!-- Faixa Coesa Abaixo da Mídia: Epígrafe Poética + Barra de Vídeo Inline -->
+            <div id="media-caption-bar" class="media-caption-bar">
+              <blockquote class="epigraph-quote" id="epigraph-quote">
+                “Citação poética principal da cena.”
+              </blockquote>
+
+              <div id="inline-video-bar" class="inline-video-bar hidden">
+                <div class="ivb-left">
+                  <button id="ivb-play-toggle" class="btn-primary-gold ivb-btn" type="button">
+                    ▶ Assistir no Slide (V)
+                  </button>
+                  <button id="ivb-expand-btn" class="btn-glass ivb-btn" type="button" title="Expandir vídeo para 100% do slide (E)">
+                    ⛶ Expandir (E)
+                  </button>
+                  <div id="ivb-timer-pill" class="ivb-timer-pill hidden">
+                    ⏱️ <span id="ivb-timer-display">02:14</span>
+                    <button id="ivb-timer-toggle" type="button" title="Iniciar/Pausar cronômetro">▶</button>
+                  </div>
+                </div>
+                <div class="ivb-right">
+                  <label class="btn-glass ivb-btn file-upload-label" title="Carregar arquivo .MP4 offline direto neste slide">
+                    📁 .MP4 Offline
+                    <input type="file" id="inline-mp4-input" accept="video/mp4,video/webm,video/*" hidden />
+                  </label>
+                  <a id="ivb-yt-link" class="btn-glass ivb-btn" href="#" target="_blank" rel="noopener noreferrer" title="Abrir link original no YouTube">
+                    ↗ YouTube
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ZONA DIREITA: Narrativa & Frases Complementares -->
+          <section id="narrative-pane" class="narrative-pane" aria-label="Narrativa e Frases Complementares">
+            <div class="np-header">
+              <span class="np-eyebrow" id="np-eyebrow">ATO I • ABERTURA</span>
+              <button id="step-reveal-btn" class="strip-btn" type="button" title="Destacar / revelar próxima frase (N)">
+                ✨ Frase + (N)
+              </button>
+            </div>
+
+            <h1 class="np-headline" id="np-headline">Título Cênico</h1>
+            <p class="np-narration" id="np-narration">Texto de narração.</p>
+
+            <div class="np-highlights" id="np-highlights"></div>
+
+            <div class="np-footer">
+              <span class="np-closing" id="np-closing">✨ Cada turma é uma história!</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Legenda discreta no Modo Cinema (L) -->
+        <div id="cinema-caption" class="cinema-caption">
+          <div class="cc-eyebrow" id="cc-eyebrow">ATO I</div>
+          <div class="cc-quote" id="cc-quote"></div>
+          <div class="cc-closing" id="cc-closing"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Canvas de Partículas Mágicas -->
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Painel Didático Interativo (Drawer Direito) -->
+    <aside id="didactic-drawer" class="didactic-drawer" aria-label="Conteúdo Didático Interativo" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-tag" id="drawer-tag">ATIVIDADE DIDÁTICA</span>
+          <h2 class="drawer-title" id="drawer-title">Título da Cena</h2>
+        </div>
+        <button id="close-didactic-btn" class="icon-btn" type="button" title="Fechar painel (D ou Esc)">✕</button>
+      </div>
+      <div class="drawer-body">
+        <p class="drawer-summary" id="drawer-summary"></p>
+        <div class="drawer-author" id="drawer-author"></div>
+        <blockquote class="drawer-quote" id="drawer-quote"></blockquote>
+        <section id="didactic-widget" class="didactic-widget" aria-live="polite"></section>
+        <div id="drawer-video-box" class="drawer-video-box hidden">
+          <div class="drawer-video-meta">
+            <span class="video-dot"></span>
+            <div>
+              <strong id="drawer-video-title">Vídeo da Cena</strong>
+              <small id="drawer-video-cue"></small>
+            </div>
+          </div>
+          <button id="drawer-play-video-btn" class="btn-primary-gold full-width" type="button">
+            ▶ Reproduzir Vídeo no Slide
+          </button>
+        </div>
+      </div>
+      <div class="drawer-footer">
+        <button id="drawer-prev-btn" class="btn-glass small" type="button">◀ Cena Anterior</button>
+        <button id="drawer-next-btn" class="btn-glass small" type="button">Próxima Cena ▶</button>
+      </div>
+    </aside>
+
+    <!-- Painel Técnico do Operador / Cabine (O) -->
+    <aside id="operator-panel" class="operator-panel" aria-label="Painel do Operador de Cabine" aria-hidden="true">
+      <div class="op-header">
+        <div>
+          <span class="op-tag">🎛️ CABINE TÉCNICA • v3 INTEGRADA</span>
+          <h3>Controle de Palco &amp; Mídia</h3>
+        </div>
+        <button id="close-operator-btn" class="icon-btn" type="button" title="Fechar cabine (O)">✕</button>
+      </div>
+
+      <div class="op-section">
+        <div class="op-label">CENA ATUAL E DEIXA</div>
+        <div class="op-cue-card">
+          <div><strong>Áudio:</strong> <span id="op-audio">—</span></div>
+          <div><strong>Palco:</strong> <span id="op-stage">—</span></div>
+          <div class="op-next"><strong>A seguir:</strong> <span id="op-next">—</span></div>
+        </div>
+      </div>
+
+      <div class="op-section">
+        <div class="op-label">LAYOUT &amp; TEXTOS NO SLIDE</div>
+        <div class="op-grid-2">
+          <label class="op-field">
+            <span>Visualização (L)</span>
+            <select id="layout-select">
+              <option value="coeso">🧩 Slide Unificado Coeso</option>
+              <option value="cinema">🎞️ Cinema (Mídia 100%)</option>
+            </select>
+          </label>
+          <label class="op-field">
+            <span>Tamanho da Fonte (+/-)</span>
+            <div class="op-timer-controls" style="margin-top:2px;">
+              <button type="button" class="btn-mini" id="op-font-dec">A-</button>
+              <span id="op-font-label" style="font-size:0.78rem;padding:4px 6px;">100%</span>
+              <button type="button" class="btn-mini" id="op-font-inc">A+</button>
+            </div>
+          </label>
+        </div>
+        <div class="op-toggles">
+          <button type="button" id="op-step-mode-btn" class="btn-mini">🪄 Revelar 1 Frase por Vez: OFF</button>
+        </div>
+      </div>
+
+      <div class="op-section">
+        <div class="op-label">CRONÔMETRO CÊNICO</div>
+        <div class="op-timer-box">
+          <div id="op-timer-display" class="op-timer-display">02:14</div>
+          <div class="op-timer-controls">
+            <button type="button" class="btn-mini" id="timer-preset-214">2:14</button>
+            <button type="button" class="btn-mini" id="timer-preset-400">4:00</button>
+            <button type="button" class="btn-mini accent" id="timer-toggle-btn">▶ Iniciar</button>
+            <button type="button" class="btn-mini" id="timer-reset-btn">↺</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="op-section">
+        <div class="op-label">TRANSIÇÃO &amp; PARTÍCULAS</div>
+        <div class="op-grid-2">
+          <label class="op-field">
+            <span>Transição</span>
+            <select id="transition-select">
+              <option value="book">📖 Virar Página</option>
+              <option value="fade">🎭 Fade Teatral</option>
+              <option value="zoom">🎥 Zoom Cinemático</option>
+            </select>
+          </label>
+          <label class="op-field">
+            <span>Partículas (A)</span>
+            <button type="button" id="toggle-particles-btn" class="btn-mini active" style="margin-top:2px;">✨ ON</button>
+          </label>
+        </div>
+      </div>
+
+      <div class="op-section">
+        <div class="op-label">VÍDEOS OFFLINE (.MP4 INTEGRADOS AO SLIDE)</div>
+        <p class="op-hint">Anexe os arquivos .mp4 locais abaixo; eles tocarão diretamente dentro de cada slide.</p>
+        <div id="offline-video-list" class="offline-video-list"></div>
+      </div>
+    </aside>
+
+    <!-- Cortinas Teatrais -->
+    <div id="curtain-overlay" class="curtain-overlay" aria-hidden="true">
+      <div class="curtain-half curtain-left"></div>
+      <div class="curtain-half curtain-right"></div>
+      <div class="curtain-center-badge">
+        <span>🎭 Quando os Livros Ganham Vida</span>
+        <button id="open-curtain-btn" class="btn-primary-gold" type="button">Abrir Cortinas (C)</button>
+      </div>
+    </div>
+
+    <!-- Blackout -->
+    <div id="blackout-overlay" class="blackout-overlay" aria-hidden="true">
+      <span class="blackout-hint">MODO BLACKOUT ATIVO — Pressione B ou Esc para retornar</span>
+    </div>
+
+    <!-- Dock Inferior Compacto -->
+    <nav id="control-dock" class="control-dock" aria-label="Controles da Apresentação">
+      <div class="progress-track" id="progress-track" title="Clique para saltar para qualquer cena">
+        <div class="progress-fill" id="progress-fill"></div>
+        <div class="progress-dots" id="progress-dots"></div>
+      </div>
+
+      <div class="dock-row">
+        <div class="dock-group">
+          <button id="prev-btn" class="dock-btn" type="button" title="Cena Anterior (Seta Esquerda)">◀</button>
+          <div class="slide-counter">
+            <span id="counter-current">01</span> / <span id="counter-total">18</span>
+            <span class="counter-title" id="counter-title">Capa Oficial</span>
+          </div>
+          <button id="next-btn" class="dock-btn" type="button" title="Próxima Cena (Seta Direita ou Espaço)">▶</button>
+        </div>
+
+        <div class="dock-group dock-actions">
+          <button id="video-btn" class="dock-btn text-btn hidden" type="button" title="Alternar Arte / Vídeo no Slide (V)">
+            🎬 <span id="dock-video-label">Vídeo</span>
+          </button>
+          <button id="expand-btn" class="dock-btn text-btn hidden" type="button" title="Expandir Vídeo (E)">
+            ⛶ <span>Expandir</span>
+          </button>
+          <button id="layout-btn" class="dock-btn text-btn active" type="button" title="Alternar Coeso / Cinema (L)">
+            🧩 <span id="dock-layout-label">Coeso</span>
+          </button>
+          <button id="didactic-btn" class="dock-btn text-btn" type="button" title="Modo Didático Interativo (D)">
+            ✨ <span>Didático</span>
+          </button>
+          <button id="curtain-btn" class="dock-btn text-btn" type="button" title="Cortinas (C)">
+            🎭 <span>Cortina</span>
+          </button>
+          <button id="blackout-btn" class="dock-btn text-btn" type="button" title="Blackout (B)">
+            ⬛ <span>Blackout</span>
+          </button>
+          <button id="grid-btn" class="dock-btn text-btn" type="button" title="Mapa Visual (G)">
+            🗺️ <span>Mapa</span>
+          </button>
+          <button id="operator-btn" class="dock-btn text-btn" type="button" title="Cabine Técnica (O)">
+            🎛️ <span>Cabine</span>
+          </button>
+          <button id="pin-dock-btn" class="dock-btn active" type="button" title="Fixar/Auto-ocultar barra inferior">
+            📌
+          </button>
+          <button id="fullscreen-btn" class="dock-btn" type="button" title="Tela Cheia (F)">
+            ⛶
+          </button>
+        </div>
+      </div>
+    </nav>
+  </main>
+
+  <!-- Modal Grade / Mapa Geral (G) -->
+  <div id="grid-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Mapa Geral das Cenas">
+    <div class="grid-modal-card">
+      <div class="gm-header">
+        <div>
+          <span class="vm-tag">ROTEIRO COMPLETO DO ESPETÁCULO • VERSÃO 3 INTEGRADA</span>
+          <h2>Mapa Visual das 19 Cenas — Clique para Ir Direto</h2>
+        </div>
+        <button id="gm-close-btn" class="icon-btn" type="button" title="Fechar mapa (G ou Esc)">✕</button>
+      </div>
+      <div class="gm-filters" id="gm-filters"></div>
+      <div class="gm-grid" id="gm-grid"></div>
+    </div>
+  </div>
+
+  <input type="file" id="op-file-input" accept="video/mp4,video/webm,video/*" hidden />
+
+  <script src="slides-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
