@@ -40,6 +40,7 @@
     ambientBg: document.getElementById("ambient-bg"),
     slideViewport: document.getElementById("slide-viewport"),
     masterSlide: document.getElementById("master-slide"),
+    slideUnifiedBody: document.querySelector(".slide-unified-body"),
     stripBadge: document.getElementById("strip-badge"),
     stripChapter: document.getElementById("strip-chapter"),
     stripCounter: document.getElementById("strip-counter"),
@@ -884,6 +885,7 @@
     els.slideImage.src = s.image;
     els.slideImage.alt = s.title;
     els.ambientBg.style.backgroundImage = `url("${s.image}")`;
+    if (els.slideUnifiedBody) els.slideUnifiedBody.scrollTop = 0;
     triggerTransitionAnim();
 
     // Faixa superior unificada
@@ -1079,11 +1081,22 @@
     ["mousemove", "mousedown", "touchstart"].forEach((ev) => window.addEventListener(ev, wakeUI, { passive: true }));
 
     let touchStartX = 0;
-    window.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    let touchStartY = 0;
+    let touchIgnored = false;
+    window.addEventListener("touchstart", (e) => {
+      const target = e.target;
+      touchIgnored = Boolean(target?.closest?.(".dock-actions, .gm-filters, .progress-track, .offline-video-list, .tabs-bar, .pills-wrap, input, select, button"));
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
     window.addEventListener("touchend", (e) => {
-      if (AppState.gridOpen) return;
+      if (AppState.gridOpen || AppState.didacticOpen || AppState.operatorOpen || touchIgnored) return;
       const dx = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(dx) > 65) { if (dx < 0) nextSlide(); else prevSlide(); }
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
     }, { passive: true });
 
     window.addEventListener("keydown", (e) => {
